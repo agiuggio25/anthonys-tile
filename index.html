@@ -95,6 +95,10 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
       <button class="add" id="addPart" type="button">+ Something else</button>
       <div class="total" style="margin-top:14px"><span>Total</span><b id="tot">$0</b></div>
     </div>
+    <div class="card"><h3>Payment</h3>
+      <label class="chk"><input type="checkbox" id="partial">Longer job: ask for a partial payment while the work is underway</label>
+      <p class="hint" style="margin:6px 0 0">Leave it unchecked and the quote just says payment is due when the job is finished.</p>
+    </div>
     <div class="card"><h3>Warned them, they said no</h3>
       <p class="hint">Check anything you told them needs fixing that they didn't want done. It goes on the quote so it's in writing.</p>
       <div id="warns"></div>
@@ -126,8 +130,9 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
   <div class="card"><h3>Wording on every quote</h3>
     <label>Tile<textarea data-b="tile"></textarea></label>
     <label>What the price includes<textarea data-b="includes"></textarea></label>
-    <label>Payment<textarea data-b="pay"></textarea></label>
-    <label>Guarantee<textarea data-b="guar"></textarea></label>
+    <label>Payment (normal)<textarea data-b="pay"></textarea></label>
+    <label>Payment (longer jobs, when checked on the quote)<textarea data-b="payPart"></textarea></label>
+    <label>Our work (leave empty to hide)<textarea data-b="guar"></textarea></label>
     <label style="margin:0">Quote is good for (days)<input data-b="valid" inputmode="numeric"></label>
   </div>
   <div class="card"><h3>Backup</h3>
@@ -160,12 +165,16 @@ const WARNS=['Subfloor needs repair or strengthening','Floor is not level and sh
 const DEF={name:"Anthony's Tile",tag:'Tile & Marble Contractor',est:'1995',phone:'781-910-1531',town:'North Chelmsford, MA',hic:'',
  tile:'Tile is supplied by the customer.',
  includes:'Price includes labor and setting materials (backer board, waterproofing, thinset and grout).',
- pay:'A partial payment is due once the work is underway. The balance is due when the job is finished.',
- guar:'We will fix any problem caused by our workmanship at no charge. Problems caused by conditions we pointed out that the customer chose not to fix are not covered and will be billed as new work.',
+ pay:'Payment is due when the job is finished.',
+ payPart:'A partial payment is due once the work is underway. The balance is due when the job is finished.',
+ guar:'Problems caused by conditions we pointed out that the customer chose not to fix are not our responsibility, and any repairs will be billed as new work.',
  valid:'30',next:1001};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let B=Object.assign({},DEF,load('at.biz',{}));
+/* replace wording from the first version if it was never edited */
+if(B.pay==="A partial payment is due once the work is underway. The balance is due when the job is finished.")B.pay=DEF.pay;
+if(B.guar==="We will fix any problem caused by our workmanship at no charge. Problems caused by conditions we pointed out that the customer chose not to fix are not covered and will be billed as new work.")B.guar=DEF.guar;
 let Q=load('at.quotes',[]);if(!Array.isArray(Q))Q=[];
 let cur=null,undo=null,tT;
 const saveAll=()=>{store('at.quotes',Q);store('at.biz',B)};
@@ -196,14 +205,14 @@ function renderList(){
 }
 $('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=Q.find(q=>q.id===b.dataset.id);if(cur){fillEdit();show('edit')}};
 $('#newq').onclick=()=>{
- cur={id:Date.now().toString(36),no:String(B.next),date:todayStr(),cust:{name:'',addr:'',phone:''},parts:[],warn:[],extraWarn:[],notes:'',updated:Date.now()};
+ cur={id:Date.now().toString(36),no:String(B.next),date:todayStr(),cust:{name:'',addr:'',phone:''},parts:[],warn:[],extraWarn:[],notes:'',partial:false,updated:Date.now()};
  B.next=num(B.next)+1;Q.push(cur);saveAll();fillEdit();show('edit');setTimeout(()=>$('#cName').focus(),50);
 };
 
 /* edit screen */
 const touch=()=>{cur.updated=Date.now();saveAll()};
 function fillEdit(){
- $('#cName').value=cur.cust.name;$('#cAddr').value=cur.cust.addr;$('#cPhone').value=cur.cust.phone;$('#notes').value=cur.notes;
+ $('#cName').value=cur.cust.name;$('#cAddr').value=cur.cust.addr;$('#cPhone').value=cur.cust.phone;$('#notes').value=cur.notes;$('#partial').checked=!!cur.partial;
  $('#chips').innerHTML=JOBS.map(j=>`<button class="chip" type="button" data-job="${esc(j)}">${esc(j)}</button>`).join('');
  renderParts();renderWarns();
 }
@@ -219,6 +228,7 @@ $('#cName').oninput=e=>{cur.cust.name=e.target.value;touch()};
 $('#cAddr').oninput=e=>{cur.cust.addr=e.target.value;touch()};
 $('#cPhone').oninput=e=>{cur.cust.phone=e.target.value;touch()};
 $('#notes').oninput=e=>{cur.notes=e.target.value;touch()};
+$('#partial').onchange=e=>{cur.partial=e.target.checked;touch()};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-job]');if(!b)return;cur.parts.push({d:b.dataset.job,p:''});touch();renderParts();const ins=$('#parts').querySelectorAll('[data-f=p]');ins[ins.length-1].focus()};
 $('#addPart').onclick=()=>{cur.parts.push({d:'',p:''});touch();renderParts();const ins=$('#parts').querySelectorAll('[data-f=d]');ins[ins.length-1].focus()};
 $('#parts').oninput=e=>{const t=e.target;if(t.dataset.i==null)return;cur.parts[t.dataset.i][t.dataset.f]=t.value;$('#tot').textContent=money(total(cur));touch()};
@@ -282,8 +292,9 @@ function renderPages(q){
  if(warns.length){head('Recommended by us, declined by customer');f(26,400);for(const w of warns){const ls=lines(w,PW-2*M-36);need(ls.length*36+6);col('#111');x.fillText('•',M+4,y+26);ls.forEach((l,i)=>x.fillText(l,M+36,y+26+i*36));y+=ls.length*36+6}
   para('These were explained to the customer, who chose not to have them done.',22,400,'#555',32)}
  if(q.notes.trim()){head('Notes');para(q.notes,26,400,'#111',36)}
- if(B.pay){head('Payment');para(B.pay,25,400,'#111',35)}
- if(B.guar){head('Our guarantee');para(B.guar,25,400,'#111',35)}
+ const payT=q.partial?(B.payPart||B.pay):B.pay;
+ if(payT){head('Payment');para(payT,25,400,'#111',35)}
+ if(B.guar){head('Our work');para(B.guar,25,400,'#111',35)}
  need(190);y+=110;const half=(PW-2*M-60)/2;x.fillStyle='#111';x.fillRect(M,y,half,2);x.fillRect(M+half+60,y,half,2);
  f(22,400);col('#555');x.fillText('Customer signature and date',M,y+32);x.fillText((B.name||'Contractor')+' and date',M+half+60,y+32);y+=50;
  c._end=y;

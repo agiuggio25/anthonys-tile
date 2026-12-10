@@ -1,5 +1,5 @@
 // Keeps the app working with no signal. Bump VERSION after changing any file.
-const VERSION = 'at-v1';
+const VERSION = 'at-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
