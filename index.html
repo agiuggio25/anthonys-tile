@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anthony's Tile Quotes</title>
+<meta name="theme-color" content="#151515">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe7;--card:#fff;--ink:#141414;--mute:#5d5d5d;--line:#d6d4cf;--green:#00873e;--red:#ce2b37;--black:#151515}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 Archivo,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{background:var(--black);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;border-bottom:6px solid;border-image:linear-gradient(90deg,#009246 33.3%,#f1f1f1 33.3% 66.6%,#ce2b37 66.6%) 1;position:sticky;top:0;z-index:5}
+header .t{flex:1}
+.logo{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1.1}
+.sub{font-size:14px;opacity:.75}
+.hbtn{min-width:48px;min-height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700;font-size:16px;padding:0 12px;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.big{display:block;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.big:active{transform:translateY(1px)}
+.big.dark{background:var(--black)}
+.big.light{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+h2{font-size:20px;margin:22px 0 10px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.card h3{margin:0 0 12px;font-size:19px}
+label{display:block;font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:4px;font-size:19px;min-height:54px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fbfbfa}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
+button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.q{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:72px}
+.q b{display:block;font-size:19px}
+.q span{display:block;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q .amt{margin-left:auto;font-weight:800;font-size:20px;white-space:nowrap;flex:none}
+.q>div{flex:1}
+.empty{text-align:center;color:var(--mute);padding:28px 12px;font-size:17px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) 130px 48px;gap:8px;align-items:end;padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--line)}
+.part label{margin:0}
+.x{min-height:54px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:20px;font-weight:700;cursor:pointer;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chip{min-height:46px;padding:0 14px;border-radius:23px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.chip:active{background:#e5f3eb;border-color:var(--green)}
+.add{min-height:50px;width:100%;border:2px dashed var(--line);border-radius:10px;background:transparent;font-weight:700;font-size:17px;cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:700;padding:6px 2px}
+.total b{font-size:34px;font-weight:800}
+.chk{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 4px;font-size:18px;color:var(--ink);font-weight:500;margin:0;cursor:pointer}
+.chk input{width:28px;height:28px;min-height:0;margin:0;flex:none;accent-color:var(--green)}
+.hint{font-size:15px;color:var(--mute);margin:0 0 10px}
+.bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18px);padding:22px 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.4fr;gap:10px;max-width:640px;margin:0 auto}
+.del{display:block;margin:18px auto 8px;background:none;border:0;color:var(--red);font-weight:700;font-size:17px;min-height:48px;cursor:pointer}
+#pages canvas{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);margin-bottom:14px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.sheet .big span{display:block;font-size:15px;font-weight:600;opacity:.85}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;background:#151515;color:#fff;border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center;z-index:30;font-size:17px}
+.toast span{flex:1}
+.toast button{background:#fff;color:#151515;border:0;border-radius:8px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:800;font-size:20px;z-index:40}
+</style>
+</head>
+<body>
+<header>
+  <button class="hbtn" id="back" type="button" aria-label="Back" hidden>‹ Back</button>
+  <div class="t"><div class="logo">Anthony's Tile</div><div class="sub" id="htitle">Quotes</div></div>
+  <button class="hbtn" id="gear" type="button" aria-label="Settings">Settings</button>
+</header>
+
+<section id="home" class="wrap">
+  <button class="big" id="newq" type="button">+ New quote</button>
+  <button class="big light" id="install" type="button" style="margin-top:12px" hidden>Put this app on the home screen</button>
+  <h2>Saved quotes</h2>
+  <div id="list"></div>
+</section>
+
+<section id="edit" hidden>
+  <div class="wrap">
+    <div class="card"><h3>Customer</h3>
+      <label>Name<input id="cName" autocomplete="off" autocapitalize="words" placeholder="Customer name"></label>
+      <label>Job address<input id="cAddr" autocomplete="off" autocapitalize="words" placeholder="Street, town"></label>
+      <label style="margin:0">Phone (optional)<input id="cPhone" type="tel" autocomplete="off" placeholder="Phone number"></label>
+    </div>
+    <div class="card"><h3>The work</h3>
+      <p class="hint">Tap a job to add it, then type your price.</p>
+      <div class="chips" id="chips"></div>
+      <div id="parts"></div>
+      <button class="add" id="addPart" type="button">+ Something else</button>
+      <div class="total" style="margin-top:14px"><span>Total</span><b id="tot">$0</b></div>
+    </div>
+    <div class="card"><h3>Warned them, they said no</h3>
+      <p class="hint">Check anything you told them needs fixing that they didn't want done. It goes on the quote so it's in writing.</p>
+      <div id="warns"></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><input id="warnNew" placeholder="Something else…" style="margin:0"><button class="x" id="warnAdd" type="button" style="padding:0 16px;color:var(--ink)">Add</button></div>
+    </div>
+    <div class="card"><h3>Notes (optional)</h3>
+      <textarea id="notes" placeholder="Anything else the customer should know"></textarea>
+    </div>
+    <button class="del" id="delq" type="button">Delete this quote</button>
+  </div>
+  <div class="bar"><button class="big light" id="look" type="button">See quote</button><button class="big" data-send type="button">Send ▸</button></div>
+</section>
+
+<section id="preview" hidden>
+  <div class="wrap"><div id="pages"></div></div>
+  <div class="bar"><button class="big light" id="editBtn" type="button">Change it</button><button class="big" data-send type="button">Send ▸</button></div>
+</section>
+
+<section id="settings" class="wrap" hidden>
+  <p class="hint">This goes on every quote. Set it once.</p>
+  <div class="card"><h3>Business</h3>
+    <label>Business name<input data-b="name"></label>
+    <label>Line under the logo<input data-b="tag"></label>
+    <label>Established (year)<input data-b="est" inputmode="numeric"></label>
+    <label>Phone<input data-b="phone" type="tel"></label>
+    <label>Town<input data-b="town"></label>
+    <label style="margin:0">MA HIC registration # (if he has one)<input data-b="hic" placeholder="e.g. 123456"></label>
+  </div>
+  <div class="card"><h3>Wording on every quote</h3>
+    <label>Tile<textarea data-b="tile"></textarea></label>
+    <label>What the price includes<textarea data-b="includes"></textarea></label>
+    <label>Payment<textarea data-b="pay"></textarea></label>
+    <label>Guarantee<textarea data-b="guar"></textarea></label>
+    <label style="margin:0">Quote is good for (days)<input data-b="valid" inputmode="numeric"></label>
+  </div>
+  <div class="card"><h3>Backup</h3>
+    <p class="hint">Quotes are saved on this phone only. Save a backup file now and then.</p>
+    <button class="big light" id="backup" type="button">Save a backup file</button>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" hidden><div>
+  <h3>Send the quote</h3>
+  <button class="big" id="sendPic" type="button">As a picture<span>Best for text messages</span></button>
+  <button class="big dark" id="sendPdf" type="button">As a PDF<span>Best for email or printing</span></button>
+  <button class="big light" id="sheetX" type="button">Cancel</button>
+</div></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tbtn" type="button">Undo</button></div>
+<div class="busy" id="busy" hidden>Making the quote…</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v??'').replace(/[$,\s]/g,''));return Number.isFinite(n)?n:0};
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const JOBS=['Shower walls','Shower floor','Tub surround','Bathroom floor','Kitchen backsplash','Kitchen floor','Entry / hall floor','Laundry room floor','Fireplace','Tear out old tile','Level the floor'];
+const WARNS=['Subfloor needs repair or strengthening','Floor is not level and should be leveled','Walls are not straight and should be fixed','Water damage or mold behind the old tile','Old shower valve or plumbing should be replaced','New tile going over old tile instead of tearing it out'];
+const DEF={name:"Anthony's Tile",tag:'Tile & Marble Contractor',est:'1995',phone:'781-910-1531',town:'North Chelmsford, MA',hic:'',
+ tile:'Tile is supplied by the customer.',
+ includes:'Price includes labor and setting materials (backer board, waterproofing, thinset and grout).',
+ pay:'A partial payment is due once the work is underway. The balance is due when the job is finished.',
+ guar:'We will fix any problem caused by our workmanship at no charge. Problems caused by conditions we pointed out that the customer chose not to fix are not covered and will be billed as new work.',
+ valid:'30',next:1001};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let B=Object.assign({},DEF,load('at.biz',{}));
+let Q=load('at.quotes',[]);if(!Array.isArray(Q))Q=[];
+let cur=null,undo=null,tT;
+const saveAll=()=>{store('at.quotes',Q);store('at.biz',B)};
+const total=q=>q.parts.reduce((s,p)=>s+num(p.p),0);
+const toast=(msg,undoFn)=>{$('#tmsg').textContent=msg;undo=undoFn||null;$('#tbtn').hidden=!undoFn;$('#toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('#toast').hidden=true,undoFn?7000:3500)};
+$('#tbtn').onclick=()=>{if(undo)undo();$('#toast').hidden=true};
+
+/* screens, with the Android back button working inside the app */
+const TITLES={home:'Quotes',edit:'Quote',preview:'What the customer sees',settings:'Settings'};
+let screen='home';
+function show(s,push=true){
+ for(const id of ['home','edit','preview','settings'])$('#'+id).hidden=id!==s;
+ screen=s;$('#htitle').textContent=s==='edit'&&cur?('Quote #'+cur.no):TITLES[s];
+ $('#back').hidden=s==='home';$('#gear').hidden=s!=='home';
+ if(push)history.pushState({s},'');
+ window.scrollTo(0,0);
+ if(s==='home')renderList();
+}
+history.replaceState({s:'home'},'');
+addEventListener('popstate',e=>{$('#sheet').hidden=true;show((e.state&&e.state.s)||'home',false)});
+$('#back').onclick=()=>history.back();
+
+/* home list */
+function renderList(){
+ const qs=[...Q].sort((a,b)=>b.updated-a.updated);
+ $('#list').innerHTML=qs.length?qs.map(q=>`<button class="q" type="button" data-id="${esc(q.id)}"><div><b>${esc(q.cust.name||'No name yet')}</b><span>${esc(q.parts.map(p=>p.d).filter(Boolean).join(', ')||'No work added')}</span><span>#${esc(q.no)} · ${esc(fmtD(parseD(q.date)))}</span></div><div class="amt">${money(total(q))}</div></button>`).join('')
+ :'<p class="empty">No quotes yet.<br>Tap <b>New quote</b> to make the first one.</p>';
+}
+$('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=Q.find(q=>q.id===b.dataset.id);if(cur){fillEdit();show('edit')}};
+$('#newq').onclick=()=>{
+ cur={id:Date.now().toString(36),no:String(B.next),date:todayStr(),cust:{name:'',addr:'',phone:''},parts:[],warn:[],extraWarn:[],notes:'',updated:Date.now()};
+ B.next=num(B.next)+1;Q.push(cur);saveAll();fillEdit();show('edit');setTimeout(()=>$('#cName').focus(),50);
+};
+
+/* edit screen */
+const touch=()=>{cur.updated=Date.now();saveAll()};
+function fillEdit(){
+ $('#cName').value=cur.cust.name;$('#cAddr').value=cur.cust.addr;$('#cPhone').value=cur.cust.phone;$('#notes').value=cur.notes;
+ $('#chips').innerHTML=JOBS.map(j=>`<button class="chip" type="button" data-job="${esc(j)}">${esc(j)}</button>`).join('');
+ renderParts();renderWarns();
+}
+function renderParts(){
+ $('#parts').innerHTML=cur.parts.map((p,i)=>`<div class="part"><label>Work<input data-i="${i}" data-f="d" value="${esc(p.d)}" autocapitalize="sentences" placeholder="What you'll do"></label><label>Price<input data-i="${i}" data-f="p" value="${esc(p.p)}" inputmode="decimal" placeholder="$"></label><button class="x" type="button" data-rm="${i}" aria-label="Remove ${esc(p.d)}">✕</button></div>`).join('');
+ $('#tot').textContent=money(total(cur));
+}
+function renderWarns(){
+ const all=[...WARNS,...cur.extraWarn];
+ $('#warns').innerHTML=all.map((w,i)=>`<label class="chk"><input type="checkbox" data-w="${esc(w)}"${cur.warn.includes(w)?' checked':''}>${esc(w)}</label>`).join('');
+}
+$('#cName').oninput=e=>{cur.cust.name=e.target.value;touch()};
+$('#cAddr').oninput=e=>{cur.cust.addr=e.target.value;touch()};
+$('#cPhone').oninput=e=>{cur.cust.phone=e.target.value;touch()};
+$('#notes').oninput=e=>{cur.notes=e.target.value;touch()};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-job]');if(!b)return;cur.parts.push({d:b.dataset.job,p:''});touch();renderParts();const ins=$('#parts').querySelectorAll('[data-f=p]');ins[ins.length-1].focus()};
+$('#addPart').onclick=()=>{cur.parts.push({d:'',p:''});touch();renderParts();const ins=$('#parts').querySelectorAll('[data-f=d]');ins[ins.length-1].focus()};
+$('#parts').oninput=e=>{const t=e.target;if(t.dataset.i==null)return;cur.parts[t.dataset.i][t.dataset.f]=t.value;$('#tot').textContent=money(total(cur));touch()};
+$('#parts').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const i=+b.dataset.rm,gone=cur.parts.splice(i,1)[0],q=cur;touch();renderParts();toast('Removed '+(gone.d||'line'),()=>{q.parts.splice(i,0,gone);touch();if(cur===q)renderParts()})};
+$('#warns').onchange=e=>{const w=e.target.dataset.w;if(!w)return;cur.warn=cur.warn.filter(x=>x!==w);if(e.target.checked)cur.warn.push(w);touch()};
+const addWarn=()=>{const v=$('#warnNew').value.trim();if(!v)return;if(!cur.extraWarn.includes(v)&&!WARNS.includes(v))cur.extraWarn.push(v);if(!cur.warn.includes(v))cur.warn.push(v);$('#warnNew').value='';touch();renderWarns()};
+$('#warnAdd').onclick=addWarn;
+$('#warnNew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWarn()}};
+$('#delq').onclick=()=>{const q=cur,i=Q.indexOf(q);Q.splice(i,1);saveAll();history.back();toast('Quote deleted',()=>{Q.splice(i,0,q);saveAll();renderList()})};
+
+/* settings */
+document.querySelectorAll('[data-b]').forEach(el=>{el.addEventListener('input',()=>{B[el.dataset.b]=el.value;saveAll()})});
+$('#gear').onclick=()=>{document.querySelectorAll('[data-b]').forEach(el=>el.value=B[el.dataset.b]??'');show('settings')};
+
+/* drawing the quote: letter pages at 150 dpi */
+const PW=1275,PH=1650,M=100,SANS='Archivo, Arial, sans-serif',SERIF='Cinzel, Georgia, serif';
+async function fontsReady(){try{await Promise.all(['700 40px Cinzel','400 20px Archivo','700 20px Archivo','800 20px Archivo'].map(f=>document.fonts.load(f)))}catch(e){}}
+function renderPages(q){
+ const pages=[];let c,x,y;
+ const page=()=>{c=document.createElement('canvas');c.width=PW;c.height=PH;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);pages.push(c);y=M;c._end=y};
+ const f=(sz,wt,fam)=>{x.font=`${wt} ${sz}px ${fam||SANS}`};
+ const col=k=>{x.fillStyle=k};
+ const lines=(t,maxW)=>{const out=[];for(const para of String(t).split('\n')){let ln='';for(const w of para.split(/\s+/)){const tryL=ln?ln+' '+w:w;if(x.measureText(tryL).width>maxW&&ln){out.push(ln);ln=w}else ln=tryL}out.push(ln)}return out};
+ const need=h=>{if(y+h>PH-M){c._end=y;page()}};
+ const para=(t,sz,wt,color,lh)=>{f(sz,wt);col(color);for(const l of lines(t,PW-2*M)){need(lh);x.fillText(l,M,y+sz);y+=lh}};
+ const head=t=>{need(110);y+=26;f(28,700);col('#111');x.fillText(t,M,y+28);y+=44};
+ page();
+ /* logo block */
+ const nm=(B.name||'').toUpperCase();let sz=70;f(sz,700,SERIF);while(x.measureText(nm).width>PW-2*M-330&&sz>40){sz-=2;f(sz,700,SERIF)}
+ col('#111');x.fillText(nm,M,y+sz);const nmW=x.measureText(nm).width;
+ let ly=y+sz+16;f(22,700,SERIF);const estT=B.est?'EST. '+B.est:'';const estW=estT?x.measureText(estT).width+16:0;
+ const sw=Math.max(300,nmW-estW),third=sw/3;
+ x.fillStyle='#009246';x.fillRect(M,ly,third,14);x.fillStyle='#f4f4f4';x.fillRect(M+third,ly,third,14);x.strokeStyle='#cfcfcf';x.lineWidth=1.5;x.strokeRect(M+third,ly+.75,third,12.5);x.fillStyle='#ce2b37';x.fillRect(M+2*third,ly,third,14);
+ if(estT){col('#111');x.fillText(estT,M+sw+16,ly+14)}
+ ly+=54;if(B.tag){f(28,700,SERIF);col('#111');x.fillText(B.tag.toUpperCase(),M,ly);ly+=48}
+ f(40,700,SERIF);col('#111');x.fillText(B.phone||'',M,ly);ly+=38;
+ f(24,400);col('#444');if(B.town){x.fillText(B.town,M,ly);ly+=32}if(B.hic){x.fillText('MA HIC #'+String(B.hic).replace(/^#/,''),M,ly);ly+=32}
+ /* right block */
+ x.textAlign='right';f(48,800);col('#111');x.fillText('QUOTE',PW-M,y+48);
+ f(26,600);x.fillText('#'+q.no,PW-M,y+90);
+ const d=parseD(q.date),v=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(num(B.valid)||30));
+ f(23,400);col('#555');x.fillText(fmtD(d),PW-M,y+126);x.fillText('Good until '+fmtD(v),PW-M,y+158);x.textAlign='left';
+ y=Math.max(ly,y+180)+6;x.fillStyle='#111';x.fillRect(M,y,PW-2*M,4);y+=44;
+ /* customer */
+ f(22,600);col('#666');x.fillText('PREPARED FOR',M,y+22);y+=34;
+ f(32,700);col('#111');x.fillText(q.cust.name||'',M,y+32);y+=44;
+ f(26,400);col('#222');for(const t of [q.cust.addr,q.cust.phone].filter(Boolean)){x.fillText(t,M,y+26);y+=36}
+ y+=26;
+ /* work table */
+ need(90);f(22,600);col('#666');x.fillText('WORK',M,y+22);x.textAlign='right';x.fillText('PRICE',PW-M,y+22);x.textAlign='left';y+=36;x.fillStyle='#bbb';x.fillRect(M,y,PW-2*M,2);y+=8;
+ for(const p of q.parts){
+  f(29,400);const ls=lines(p.d||'Work',PW-2*M-260);const h=ls.length*40+22;need(h);
+  col('#111');ls.forEach((l,i)=>x.fillText(l,M,y+42+i*40));
+  f(29,700);x.textAlign='right';x.fillText(p.p===''?'':money(num(p.p)),PW-M,y+42);x.textAlign='left';
+  y+=h;x.fillStyle='#e3e3e3';x.fillRect(M,y,PW-2*M,2);
+ }
+ need(90);y+=14;x.fillStyle='#111';x.fillRect(PW-M-520,y,520,4);y+=14;
+ f(34,700);col('#111');x.fillText('Total',PW-M-520,y+44);f(48,800);x.textAlign='right';x.fillText(money(total(q)),PW-M,y+46);x.textAlign='left';y+=78;
+ para([B.tile,B.includes].filter(Boolean).join(' '),24,400,'#333',34);
+ const warns=q.warn.filter(Boolean);
+ if(warns.length){head('Recommended by us, declined by customer');f(26,400);for(const w of warns){const ls=lines(w,PW-2*M-36);need(ls.length*36+6);col('#111');x.fillText('•',M+4,y+26);ls.forEach((l,i)=>x.fillText(l,M+36,y+26+i*36));y+=ls.length*36+6}
+  para('These were explained to the customer, who chose not to have them done.',22,400,'#555',32)}
+ if(q.notes.trim()){head('Notes');para(q.notes,26,400,'#111',36)}
+ if(B.pay){head('Payment');para(B.pay,25,400,'#111',35)}
+ if(B.guar){head('Our guarantee');para(B.guar,25,400,'#111',35)}
+ need(190);y+=110;const half=(PW-2*M-60)/2;x.fillStyle='#111';x.fillRect(M,y,half,2);x.fillRect(M+half+60,y,half,2);
+ f(22,400);col('#555');x.fillText('Customer signature and date',M,y+32);x.fillText((B.name||'Contractor')+' and date',M+half+60,y+32);y+=50;
+ c._end=y;
+ if(pages.length>1)pages.forEach((p,i)=>{const k=p.getContext('2d');k.font=`400 20px ${SANS}`;k.fillStyle='#888';k.textAlign='right';k.fillText(`Page ${i+1} of ${pages.length}`,PW-M,PH-50)});
+ return pages;
+}
+const toBytes=cv=>new Promise(r=>cv.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/jpeg',.9));
+async function makePdf(pages){
+ const enc=new TextEncoder(),parts=[],offs=[];let off=0;
+ const put=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);off+=b.length};
+ const n=pages.length,kids=pages.map((_,i)=>`${3+i*3} 0 R`).join(' ');
+ put('%PDF-1.4\n');
+ offs[1]=off;put('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ offs[2]=off;put(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
+ for(let i=0;i<n;i++){
+  const pid=3+i*3,cid=pid+1,iid=pid+2,img=await toBytes(pages[i]),cs='q 612 0 0 792 0 0 cm /Im0 Do Q';
+  offs[pid]=off;put(`${pid} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im0 ${iid} 0 R >> >> /Contents ${cid} 0 R >>\nendobj\n`);
+  offs[cid]=off;put(`${cid} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+  offs[iid]=off;put(`${iid} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${PW} /Height ${PH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);put(img);put('\nendstream\nendobj\n');
+ }
+ const count=3+n*3,xo=off;let xr=`xref\n0 ${count}\n0000000000 65535 f \n`;
+ for(let i=1;i<count;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ put(xr+`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+function makePicture(pages){
+ const last=pages[pages.length-1],lastH=Math.min(PH,last._end+M),h=(pages.length-1)*PH+lastH;
+ const c=document.createElement('canvas');c.width=PW;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,h);
+ pages.forEach((p,i)=>x.drawImage(p,0,0,PW,i===pages.length-1?lastH:PH,0,i*PH,PW,i===pages.length-1?lastH:PH));
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+}
+
+/* preview and send */
+$('#look').onclick=async()=>{await fontsReady();const ps=renderPages(cur);$('#pages').replaceChildren(...ps);show('preview')};
+$('#editBtn').onclick=()=>history.back();
+document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{
+ if(!cur.parts.some(p=>num(p.p)>0)){toast('Add the work and a price first.');return}
+ $('#sheet').hidden=false;
+});
+$('#sheetX').onclick=()=>$('#sheet').hidden=true;
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
+const fname=ext=>(`Anthony's Tile quote ${cur.no}${cur.cust.name?' - '+cur.cust.name:''}`).replace(/[\\/:*?"<>|]+/g,'')+'.'+ext;
+async function send(kind){
+ $('#sheet').hidden=true;$('#busy').hidden=false;
+ try{
+  await fontsReady();const ps=renderPages(cur);
+  const blob=kind==='pdf'?await makePdf(ps):await makePicture(ps);
+  const file=new File([blob],fname(kind==='pdf'?'pdf':'jpg'),{type:kind==='pdf'?'application/pdf':'image/jpeg'});
+  $('#busy').hidden=true;
+  const msg=`Hi${cur.cust.name?' '+cur.cust.name.split(' ')[0]:''}, here is your quote from ${B.name}. Call or text ${B.phone} with any questions.`;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Quote from '+B.name,text:msg});}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);toast('Saved to Downloads.')}
+ }catch(e){$('#busy').hidden=true;if(e&&e.name!=='AbortError')toast('Something went wrong making the quote. Try again.')}
+}
+$('#sendPic').onclick=()=>send('pic');
+$('#sendPdf').onclick=()=>send('pdf');
+
+/* backup */
+$('#backup').onclick=async()=>{
+ const file=new File([JSON.stringify({biz:B,quotes:Q},null,1)],`anthonys-tile-backup-${todayStr()}.json`,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Quotes backup'});
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();toast('Backup saved to Downloads.')}}catch(e){}
+};
+
+/* install on home screen */
+let installEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;$('#install').hidden=false});
+$('#install').onclick=async()=>{if(!installEv)return;installEv.prompt();await installEv.userChoice;installEv=null;$('#install').hidden=true};
+addEventListener('appinstalled',()=>{$('#install').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+renderList();
+}
+</script>
+</body>
+</html>
